@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOP RANK</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1d;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26334c}
+.logo{font-size:25px;font-weight:900;color:#f6c85f;letter-spacing:1px}
+.menu{color:#aab6cb;font-size:13px}
+main{padding:25px 18px;max-width:650px;margin:auto}
+.hero{text-align:center;padding:38px 12px}
+.trophy{font-size:65px}
+h1{font-size:37px;margin:12px 0;color:#f6c85f}
+.hero p{color:#aab6cb;line-height:1.6}
+.price{font-size:28px;font-weight:bold;margin:22px;color:#f6c85f}
+button{border:0;border-radius:12px;padding:15px 20px;font-size:16px;font-weight:bold;cursor:pointer}
+.primary{background:linear-gradient(135deg,#f8d477,#d69b32);color:#151b28;width:100%}
+.section{margin-top:28px}
+h2{font-size:21px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#121d32;border:1px solid #293752;border-radius:15px;padding:19px 12px;text-align:center;cursor:pointer}
+.card .emoji{font-size:29px}
+.card b{display:block;margin-top:10px}
+.card small{display:block;color:#9eacc3;margin-top:6px}
+.panel{background:#121d32;border:1px solid #293752;border-radius:15px;padding:18px;margin-top:14px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #394966;background:#091326;color:white;font-size:16px;margin:10px 0}
+select{width:100%;padding:14px;border-radius:10px;background:#091326;color:white;border:1px solid #394966;margin:10px 0}
+.player{display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid #293752}
+.muted{color:#9eacc3;font-size:13px;line-height:1.5}
+nav{position:sticky;bottom:0;background:#0e1729;padding:12px 5px;display:flex;justify-content:space-around;border-top:1px solid #293752}
+nav button{background:none;color:#b6c2d5;padding:9px 7px;font-size:12px}
+nav button:focus{color:#f6c85f}
+.page{display:none}
+.page.active{display:block}
+footer{text-align:center;color:#71809b;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🏆 TOP RANK</div>
+<div class="menu">QUIZ • CHALLENGE</div>
+</header>
+
+<main>
+<section id="home" class="page active">
+<div class="hero">
+<div class="trophy">🏆</div>
+<h1>TOP RANK</h1>
+<p>Проверь свой ум. Создавай викторины.<br>Соревнуйся с другими и стань первым!</p>
+<div class="price">10 сом за участие</div>
+<button class="primary" onclick="showPage('play')">НАЧАТЬ ИГРУ</button>
+</div>
+<div class="section">
+<h2>🎮 Возможности игры</h2>
+<div class="cards">
+<div class="card" onclick="showPage('play')"><div class="emoji">🧠</div><b>Играть</b><small>Отгадывай вопросы</small></div>
+<div class="card" onclick="showPage('create')"><div class="emoji">✍️</div><b>Создать</b><small>Своя викторина</small></div>
+<div class="card" onclick="showPage('catalog')"><div class="emoji">📚</div><b>Каталог</b><small>Выбирай вопросы</small></div>
+<div class="card" onclick="showPage('rating')"><div class="emoji">🥇</div><b>Рейтинг</b><small>Лучшие игроки</small></div>
+</div>
+</div>
+</section>
+
+<section id="play" class="page">
+<h2>🎮 Играть</h2>
+<div class="panel">
+<p>Добро пожаловать в TOP RANK!</p>
+<p class="muted">Для участия потребуется имя и оплата 10 сом. Платёжную систему подключим отдельно.</p>
+<input id="playerName" placeholder="Введи своё имя">
+<button class="primary" onclick="alert('Следующий этап — подключение оплаты и вопросов.')">Продолжить</button>
+</div>
+</section>
+
+<section id="create" class="page">
+<h2>✍️ Создать викторину</h2>
+<div class="panel">
+<p class="muted">Выбери количество вопросов из общего каталога.</p>
+<input id="quizName" placeholder="Название викторины">
+<select id="questionCount">
+<option value="20">20 вопросов</option>
+<option value="30">30 вопросов</option>
+<option value="40">40 вопросов</option>
+</select>
+<button class="primary" onclick="alert('Здесь появится каталог для выбора вопросов.')">Выбрать вопросы</button>
+</div>
+</section>
+
+<section id="catalog" class="page">
+<h2>📚 Каталог вопросов</h2>
+<div class="cards">
+<div class="card">🧠<b>Логика</b></div>
+<div class="card">🌍<b>География</b></div>
+<div class="card">⚽<b>Спорт</b></div>
+<div class="card">📖<b>История</b></div>
+<div class="card">🔬<b>Наука</b></div>
+<div class="card">🎬<b>Развлечения</b></div>
+</div>
+<p class="muted">Скоро здесь появится большая база вопросов.</p>
+</section>
+
+<section id="rating" class="page">
+<h2>🏆 Рейтинг игроков</h2>
+<div class="panel">
+<div class="player"><b>🥇 1. Азамат</b><b>980</b></div>
+<div class="player"><b>🥈 2. Нурлан</b><b>920</b></div>
+<div class="player"><b>🥉 3. Айбек</b><b>850</b></div>
+<p class="muted">Демонстрационный рейтинг. Реальные результаты подключим позже.</p>
+</div>
+</section>
+</main>
+
+<nav>
+<button onclick="showPage('home')">🏠 Главная</button>
+<button onclick="showPage('play')">🎮 Играть</button>
+<button onclick="showPage('create')">✍️ Создать</button>
+<button onclick="showPage('rating')">🏆 Рейтинг</button>
+</nav>
+
+<footer>TOP RANK © 2026</footer>
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
