@@ -3,225 +3,736 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TOP RANK</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080e1d;color:white;font-family:Arial,sans-serif}
-header{padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263149}
+body{margin:0;background:#080e1d;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px 20px;border-bottom:1px solid #26334b;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:25px;font-weight:900;color:#f6c85f}
 .menu{font-size:12px;color:#9eacc3}
-main{padding:20px;max-width:650px;margin:auto;padding-bottom:100px}
-.hero{text-align:center;padding:35px 10px}
-.trophy{font-size:60px}
-h1{font-size:36px;color:#f6c85f;margin:12px 0}
-.hero p,.muted{color:#aab6cb;line-height:1.6}
+main{padding:20px;max-width:700px;margin:auto}
+.hero{text-align:center;padding:30px 10px}
+.trophy{font-size:55px}
+h1{font-size:34px;color:#f6c85f;margin:12px 0}
+.muted{color:#aab6cb;line-height:1.5}
 .price{font-size:28px;font-weight:bold;color:#f6c85f}
-button{border:0;border-radius:12px;padding:14px 18px;font-size:15px;font-weight:bold;cursor:pointer}
-.primary{background:linear-gradient(135deg,#f6c85f,#d99a32);color:#111;width:100%}
-.secondary{background:#202c43;color:white;border:1px solid #394966}
+button{border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:bold;cursor:pointer;margin:4px}
+.primary{background:linear-gradient(135deg,#f6c85f,#e99d39);color:#101827}
+.secondary{background:#202c43;color:white}
 .section{margin-top:28px}
 h2{font-size:21px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card,.panel{background:#121d32;border:1px solid #293650;border-radius:15px;padding:16px}
+.card,.panel{background:#121d32;border:1px solid #293750;border-radius:14px;padding:16px}
 .card{cursor:pointer}
 .card .emoji{font-size:28px}
 .card b{display:block;margin-top:10px}
 .card small{display:block;color:#9eacc3;margin-top:6px}
-input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #394966;background:#0c1629;color:white;margin:8px 0 14px;font-size:16px}
-.player{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #293650}
+input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #394965;background:#202c43;color:white;font-size:16px;margin:7px 0}
 .page{display:none}
 .page.active{display:block}
-.question{font-size:20px;line-height:1.5;margin:15px 0}
-.answer{display:block;width:100%;text-align:left;margin:9px 0;background:#202c43;color:white;border:1px solid #394966}
+.player{display:flex;justify-content:space-between;padding:13px;border-bottom:1px solid #293750}
+.answer{display:block;width:100%;text-align:left;background:#202c43;color:white;margin:8px 0}
 .answer.selected{border:2px solid #f6c85f}
-nav{position:fixed;bottom:0;left:0;right:0;background:#101a2d;border-top:1px solid #293650;display:flex;justify-content:space-around;padding:10px 3px}
-nav button{background:none;color:#aab6cb;padding:10px 7px;font-size:12px}
-nav button.active{color:#f6c85f}
-footer{text-align:center;color:#66758e;padding:20px;font-size:12px}
+.notice{background:#292b31;padding:13px;border-radius:10px;color:#f6d88b;font-size:14px;line-height:1.5}
+footer{text-align:center;color:#71809a;padding:30px;font-size:12px}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">TOP RANK</div>
-<div class="menu">ИГРАЙ • ДУМАЙ • ПОБЕЖДАЙ</div>
+ <div class="logo">🏆 TOP RANK</div>
+ <div class="menu">THINK • PLAY • WIN</div>
 </header>
 
 <main>
 <section id="home" class="page active">
-<div class="hero">
-<div class="trophy">🏆</div>
-<h1>TOP RANK</h1>
-<p>Проверь свои знания. Создавай викторины. Соревнуйся с другими игроками.</p>
-<div class="price">10 сом</div>
-<p>Участие в игре</p>
-<button class="primary" onclick="showPage('play')">НАЧАТЬ ИГРУ</button>
-</div>
-<div class="section">
-<h2>📚 Категории</h2>
-<div class="cards">
-<div class="card" onclick="chooseCategory('Логика')"><span class="emoji">🧠</span><b>Логика</b><small>Задачи и загадки</small></div>
-<div class="card" onclick="chooseCategory('География')"><span class="emoji">🌍</span><b>География</b><small>Страны и города</small></div>
-<div class="card" onclick="chooseCategory('Спорт')"><span class="emoji">⚽</span><b>Спорт</b><small>Спортивные знания</small></div>
-<div class="card" onclick="chooseCategory('История')"><span class="emoji">📜</span><b>История</b><small>События и личности</small></div>
-<div class="card" onclick="chooseCategory('Наука')"><span class="emoji">🔬</span><b>Наука</b><small>Мир открытий</small></div>
-<div class="card" onclick="chooseCategory('Общие знания')"><span class="emoji">💡</span><b>Общие знания</b><small>Всё обо всём</small></div>
-</div>
-</div>
+ <div class="hero">
+  <div class="trophy">🏆</div>
+  <h1>Проверь свой интеллект!</h1>
+  <p class="muted">Создавай викторины, отвечай на вопросы и поднимайся в мировом рейтинге.</p>
+  <div class="price">10 сом</div>
+  <p class="muted">Участие в игре</p>
+  <button class="primary" onclick="showPage('play')">Начать игру</button>
+  <button class="secondary" onclick="showPage('create')">Создать викторину</button>
+ </div>
+
+ <div class="section">
+  <h2>Категории вопросов</h2>
+  <div class="cards">
+   <div class="card" onclick="chooseCategory('Логика')"><span class="emoji">🧠</span><b>Логика</b><small>Задачи и загадки</small></div>
+   <div class="card" onclick="chooseCategory('География')"><span class="emoji">🌍</span><b>География</b><small>Страны и города</small></div>
+   <div class="card" onclick="chooseCategory('Спорт')"><span class="emoji">⚽</span><b>Спорт</b><small>Спорт и рекорды</small></div>
+   <div class="card" onclick="chooseCategory('История')"><span class="emoji">📚</span><b>История</b><small>События и даты</small></div>
+   <div class="card" onclick="chooseCategory('Наука')"><span class="emoji">🔬</span><b>Наука</b><small>Мир знаний</small></div>
+   <div class="card" onclick="chooseCategory('Общие знания')"><span class="emoji">💡</span><b>Общие знания</b><small>Разные темы</small></div>
+  </div>
+ </div>
+
+ <div class="section panel">
+  <h2>🏅 Таблица лидеров</h2>
+  <div id="leaders"><p class="muted">Пока нет результатов. Стань первым!</p></div>
+ </div>
 </section>
 
 <section id="play" class="page">
-<h2>🎮 Играть</h2>
-<div class="panel">
-<label>Твоё имя или никнейм</label>
-<input id="playerName" placeholder="Например, Нурлан">
-<label>Категория</label>
-<select id="category">
-<option>Логика</option><option>География</option><option>Спорт</option><option>История</option><option>Наука</option><option>Общие знания</option>
-</select>
-<label>Количество вопросов</label>
-<select id="questionCount">
-<option value="20">20 вопросов</option>
-<option value="30">30 вопросов</option>
-<option value="40">40 вопросов</option>
-</select>
-<button class="primary" onclick="startQuiz()">ПЕРЕЙТИ К ИГРЕ</button>
-<p class="muted">Демо-режим: оплата пока не подключена.</p>
-</div>
-<div id="game" class="panel section" style="display:none">
-<div id="progress" class="muted"></div>
-<div id="question" class="question"></div>
-<div id="answers"></div>
-<button class="primary" onclick="nextQuestion()">ДАЛЬШЕ</button>
-<div id="gameResult"></div>
-</div>
+ <h2>🎮 Играть</h2>
+ <p class="muted">Введи своё имя или никнейм. Регистрация не нужна.</p>
+ <input id="nickname" placeholder="Твой никнейм">
+ <h2>Выбери количество вопросов</h2>
+ <select id="amount">
+  <option value="20">20 вопросов</option>
+  <option value="30">30 вопросов</option>
+  <option value="40">40 вопросов</option>
+ </select>
+ <button class="primary" onclick="startQuiz()">Начать викторину</button>
+ <div class="notice">Участие стоит 10 сом. Настоящая онлайн-оплата пока не подключена. Сейчас доступен демонстрационный режим.</div>
+ <button class="secondary" onclick="showPage('home')">Назад</button>
+</section>
+
+<section id="game" class="page">
+ <div class="muted" id="progress"></div>
+ <h2 id="question"></h2>
+ <div id="answers"></div>
+ <button class="primary" id="next" onclick="nextQuestion()">Следующий вопрос</button>
+</section>
+
+<section id="result" class="page">
+ <div class="hero">
+  <div class="trophy">🏆</div>
+  <h1>Игра завершена!</h1>
+  <h2 id="score"></h2>
+  <p class="muted" id="resultText"></p>
+  <button class="primary" onclick="showPage('home')">На главную</button>
+ </div>
 </section>
 
 <section id="create" class="page">
-<h2>✍️ Создать вопрос</h2>
-<div class="panel">
-<label>Твоё имя</label>
-<input id="author" placeholder="Твой никнейм">
-<label>Категория</label>
-<select id="newCategory">
-<option>Логика</option><option>География</option><option>Спорт</option><option>История</option><option>Наука</option><option>Общие знания</option>
-</select>
-<label>Твой вопрос</label>
-<input id="newQuestion" placeholder="Напиши вопрос">
-<label>Правильный ответ</label>
-<input id="correctAnswer" placeholder="Правильный ответ">
-<label>Другой вариант ответа</label>
-<input id="wrongAnswer1" placeholder="Вариант 2">
-<label>Ещё один вариант ответа</label>
-<input id="wrongAnswer2" placeholder="Вариант 3">
-<button class="primary" onclick="addQuestion()">ОТПРАВИТЬ ВОПРОС</button>
-<p class="muted">В этой демоверсии вопросы сохраняются только на этом устройстве.</p>
-</div>
-<div id="submittedQuestions" class="section"></div>
-</section>
-
-<section id="rating" class="page">
-<h2>🏆 Рейтинг игроков</h2>
-<div class="panel" id="leaderboard"></div>
-<p class="muted">Демонстрационный рейтинг на этом устройстве.</p>
+ <h2>✍️ Создать вопрос</h2>
+ <p class="muted">Предложи свой вопрос для общей базы TOP RANK.</p>
+ <input id="newQuestion" placeholder="Текст вопроса">
+ <input id="a1" placeholder="Вариант ответа 1">
+ <input id="a2" placeholder="Вариант ответа 2">
+ <input id="a3" placeholder="Вариант ответа 3">
+ <input id="a4" placeholder="Вариант ответа 4">
+ <select id="correct">
+  <option value="0">Правильный ответ: вариант 1</option>
+  <option value="1">Правильный ответ: вариант 2</option>
+  <option value="2">Правильный ответ: вариант 3</option>
+  <option value="3">Правильный ответ: вариант 4</option>
+ </select>
+ <button class="primary" onclick="addQuestion()">Отправить вопрос</button>
+ <p class="muted" id="added"></p>
+ <button class="secondary" onclick="showPage('home')">Назад</button>
 </section>
 </main>
 
-<nav>
-<button class="active" onclick="showPage('home',this)">🏠 Главная</button>
-<button onclick="showPage('play',this)">🎮 Играть</button>
-<button onclick="showPage('create',this)">✍️ Создать</button>
-<button onclick="showPage('rating',this)">🏆 Рейтинг</button>
-</nav>
-<footer>TOP RANK © 2026</footer>
+<footer>TOP RANK © 2026 • Честная игра знаний</footer>
 
 <script>
 const questions=[
-{c:"География",q:"Столица Кыргызстана?",a:["Бишкек","Ош","Нарын"],correct:0},
-{c:"География",q:"Самая большая страна в мире по площади?",a:["Китай","Россия","Канада"],correct:1},
-{c:"Спорт",q:"Сколько игроков одной футбольной команды на поле?",a:["10","11","12"],correct:1},
-{c:"История",q:"В каком году Кыргызстан получил независимость?",a:["1990","1991","1992"],correct:1},
-{c:"Наука",q:"Какая планета известна как Красная планета?",a:["Венера","Марс","Юпитер"],correct:1},
-{c:"Логика",q:"Сколько будет 5 × 6?",a:["25","30","35"],correct:1},
-{c:"Общие знания",q:"Сколько дней в високосном году?",a:["365","366","364"],correct:1},
-{c:"Логика",q:"Что тяжелее: килограмм железа или килограмм ваты?",a:["Железо","Вата","Одинаково"],correct:2},
-{c:"Наука",q:"Какой газ нужен человеку для дыхания?",a:["Кислород","Азот","Углекислый газ"],correct:0},
-{c:"Спорт",q:"Сколько колец на олимпийском символе?",a:["4","5","6"],correct:1}
+["Сколько будет 7 × 8?",["54","56","64","48"],1,"Логика"],
+["Что тяжелее: 1 кг железа или 1 кг ваты?",["Железо","Вата","Одинаково","Нельзя узнать"],2,"Логика"],
+["Сколько месяцев в году имеют 28 дней?",["1","2","6","12"],3,"Логика"],
+["Продолжи ряд: 2, 4, 8, 16...",["18","24","32","30"],2,"Логика"],
+["Сколько сторон у шестиугольника?",["5","6","7","8"],1,"Логика"],
+["Столица Кыргызстана?",["Ош","Бишкек","Нарын","Талас"],1,"География"],
+["Самая большая страна мира по площади?",["Канада","Китай","Россия","США"],2,"География"],
+["На каком материке находится Египет?",["Европа","Африка","Азия","Австралия"],1,"География"],
+["Какой океан самый большой?",["Атлантический","Индийский","Тихий","Северный Ледовитый"],2,"География"],
+["Столица Японии?",["Пекин","Сеул","Токио","Осака"],2,"География"],
+["Сколько игроков одной команды на поле в футболе?",["10","11","12","9"],1,"Спорт"],
+["В каком спорте используют ракетку?",["Бокс","Теннис","Футбол","Борьба"],1,"Спорт"],
+["Сколько колец на олимпийском флаге?",["4","5","6","7"],1,"Спорт"],
+["Как называется площадка для бокса?",["Корт","Ринг","Поле","Трек"],1,"Спорт"],
+["Сколько минут длится стандартный футбольный матч без добавленного времени?",["80","90","100","60"],1,"Спорт"],
+["Кто был первым человеком в космосе?",["Нил Армстронг","Юрий Гагарин","Алексей Леонов","Базз Олдрин"],1,"История"],
+["В каком году закончилась Вторая мировая война?",["1943","1944","1945","1946"],2,"История"],
+["Где появились древние Олимпийские игры?",["Рим","Греция","Египет","Китай"],1,"История"],
+["Кто написал роман «Война и мир»?",["Пушкин","Толстой","Достоевский","Чехов"],1,"История"],
+["Как назывался древний торговый путь между Востоком и Западом?",["Путь специй","Шёлковый путь","Путь золота","Морской путь"],1,"История"],
+["Какая планета ближе всего к Солнцу?",["Венера","Марс","Меркурий","Земля"],2,"Наука"],
+["Какой газ нужен человеку для дыхания?",["Азот","Кислород","Водород","Гелий"],1,"Наука"],
+["Сколько ног у паука?",["6","8","10","12"],1,"Наука"],
+["При какой температуре замерзает вода по Цельсию?",["0","10","-10","100"],0,"Наука"],
+["Какой орган перекачивает кровь?",["Лёгкие","Печень","Сердце","Почки"],2,"Наука"],
+["Сколько дней в високосном году?",["364","365","366","367"],2,"Общие знания"],
+["Как называется детёныш лошади?",["Телёнок","Жеребёнок","Ягнёнок","Козлёнок"],1,"Общие знания"],
+["Сколько цветов в радуге традиционно выделяют?",["5","6","7","8"],2,"Общие знания"],
+["Какой язык является государственным в Кыргызстане?",["Русский","Кыргызский","Английский","Казахский"],1,"Общие знания"],
+["Как называется столица Франции?",["Лондон","Рим","Париж","Берлин"],2,"Общие знания"],
+["Сколько будет 100 разделить на 4?",["20","25","30","40"],1,"Логика"],
+["Какое животное называют царём зверей?",["Тигр","Лев","Слон","Волк"],1,"Общие знания"],
+["Как называется самая высокая гора мира?",["Эльбрус","Эверест","Килиманджаро","Монблан"],1,"География"],
+["Какой вид спорта связан с шахматной доской?",["Шахматы","Регби","Гольф","Бейсбол"],0,"Спорт"],
+["Как называется наука о живых организмах?",["Физика","Химия","Биология","Геология"],2,"Наука"],
+["Кто написал «Манас»?",["Народный эпос","Чингиз Айтматов","Токтогул","Алыкул"],0,"История"],
+["Какой металл обозначается символом Fe?",["Золото","Железо","Серебро","Медь"],1,"Наука"],
+["Сколько часов в сутках?",["12","18","24","36"],2,"Общие знания"],
+["Как называется замёрзшая вода?",["Пар","Лёд","Туман","Снег"],1,"Наука"],
+["Какой континент самый маленький?",["Европа","Австралия","Африка","Антарктида"],1,"География"]
 ];
-let quiz=[],index=0,score=0,selected=-1;
-function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
+
+let quiz=[],position=0,points=0,selected=-1,player="";
+let category="Все";
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
 }
 function chooseCategory(c){
-document.getElementById('category').value=c;
-showPage('play');
+ category=c;
+ showPage("play");
 }
 function startQuiz(){
-let name=document.getElementById('playerName').value.trim();
-if(!name){alert('Введи своё имя или никнейм');return}
-let c=document.getElementById('category').value;
-quiz=questions.filter(q=>q.c===c);
-if(quiz.length===0){alert('Пока нет вопросов в этой категории. Выбери другую.');return}
-quiz=quiz.slice(0,Math.min(quiz.length,Number(document.getElementById('questionCount').value)));
-index=0;score=0;
-document.getElementById('game').style.display='block';
-document.getElementById('gameResult').innerHTML='';
-renderQuestion();
+ player=document.getElementById("nickname").value.trim();
+ if(!player){alert("Введи свой никнейм!");return}
+ let amount=Number(document.getElementById("amount").value);
+ let pool=questions.filter(q=>category==="Все"||q[3]===category);
+ if(pool.length<amount){pool=questions}
+ quiz=[...pool].sort(()=>Math.random()-.5).slice(0,amount);
+ position=0;points=0;
+ showPage("game");renderQuestion();
 }
 function renderQuestion(){
-selected=-1;
-let q=quiz[index];
-document.getElementById('progress').textContent='Вопрос '+(index+1)+' из '+quiz.length;
-document.getElementById('question').textContent=q.q;
-document.getElementById('answers').innerHTML='';
-q.a.forEach((a,i)=>{
-let b=document.createElement('button');
-b.className='answer';b.textContent=a;
-b.onclick=()=>{selected=i;document.querySelectorAll('.answer').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')};
-document.getElementById('answers').appendChild(b);
-});
+ selected=-1;
+ let q=quiz[position];
+ document.getElementById("progress").textContent="Вопрос "+(position+1)+" из "+quiz.length;
+ document.getElementById("question").textContent=q[0];
+ let area=document.getElementById("answers");
+ area.innerHTML="";
+ q[1].forEach((a,i)=>{
+  let b=document.createElement("button");
+  b.className="answer";b.textContent=a;
+  b.onclick=()=>{selected=i;document.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")};
+  area.appendChild(b);
+ });
+ document.getElementById("next").textContent=position===quiz.length-1?"Завершить":"Следующий вопрос";
 }
 function nextQuestion(){
-if(selected<0){alert('Выбери ответ');return}
-if(selected===quiz[index].correct)score++;
-index++;
-if(index<quiz.length){renderQuestion();return}
-let name=document.getElementById('playerName').value.trim();
-let scores=JSON.parse(localStorage.getItem('toprank_scores')||'[]');
-scores.push({name,score,date:Date.now()});
-localStorage.setItem('toprank_scores',JSON.stringify(scores));
-document.getElementById('progress').textContent='Игра завершена!';
-document.getElementById('question').textContent='Твой результат: '+score+' из '+quiz.length;
-document.getElementById('answers').innerHTML='';
-document.getElementById('gameResult').innerHTML='<p>Молодец, '+name+'!</p>';
-renderLeaderboard();
+ if(selected===-1){alert("Выбери ответ!");return}
+ if(selected===quiz[position][2])points++;
+ position++;
+ if(position<quiz.length)renderQuestion();
+ else finishQuiz();
+}
+function finishQuiz(){
+ let old=JSON.parse(localStorage.getItem("toprank")||"[]");
+ old.push({name:player,score:points,total:quiz.length});
+ old.sort((a,b)=>b.score-a.score);
+ localStorage.setItem("toprank",JSON.stringify(old.slice(0,20)));
+ document.getElementById("score").textContent=points+" из "+quiz.length+" баллов";
+ document.getElementById("resultText").textContent=player+", твой результат сохранён на этом устройстве.";
+ renderLeaders();showPage("result");
+}
+function renderLeaders(){
+ let data=JSON.parse(localStorage.getItem("toprank")||"[]");
+ document.getElementById("leaders").innerHTML=data.length?data.map((x,i)=>`<div class="player"><span>${i+1}. ${escapeText(x.name)}</span><b>${x.score}/${x.total}</b></div>`).join(""):"<p class='muted'>Пока нет результатов.</p>";
+}
+function escapeText(s){
+ return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function addQuestion(){
-let q=document.getElementById('newQuestion').value.trim();
-let a=document.getElementById('correctAnswer').value.trim();
-let b=document.getElementById('wrongAnswer1').value.trim();
-let c=document.getElementById('wrongAnswer2').value.trim();
-let author=document.getElementById('author').value.trim();
-if(!q||!a||!b||!c||!author){alert('Заполни все поля');return}
-let list=JSON.parse(localStorage.getItem('toprank_questions')||'[]');
-list.push({q,a,b,c,author,category:document.getElementById('newCategory').value});
-localStorage.setItem('toprank_questions',JSON.stringify(list));
-document.getElementById('submittedQuestions').textContent='Вопрос отправлен! Спасибо, '+author+'.';
-document.getElementById('newQuestion').value='';
-document.getElementById('correctAnswer').value='';
-document.getElementById('wrongAnswer1').value='';
-document.getElementById('wrongAnswer2').value='';
+ let q=document.getElementById("newQuestion").value.trim();
+ let a=[1,2,3,4].map(i=>document.getElementById("a"+i).value.trim());
+ if(!q||a.some(x=>!x)){alert("Заполни вопрос и все четыре ответа.");return}
+ let custom=JSON.parse(localStorage.getItem("toprankQuestions")||"[]");
+ custom.push({question:q,answers:a,correct:Number(document.getElementById("correct").value)});
+ localStorage.setItem("toprankQuestions",JSON.stringify(custom));
+ document.getElementById("added").textContent="Вопрос сохранён на этом устройстве. Для публикации всем игрокам понадобится серверная база.";
+ document.getElementById("newQuestion").value="";
 }
-function renderLeaderboard(){
-let scores=JSON.parse(localStorage.getItem('toprank_scores')||'[]');
-scores.sort((a,b)=>b.score-a.score);
-document.getElementById('leaderboard').innerHTML=scores.length?scores.slice(0,20).map((s,i)=>'<div class="player"><b>'+(i+1)+'. '+escapeText(s.name)+'</b><b>'+s.score+' баллов</b></div>').join(''):'Пока нет результатов';
+renderLeaders();
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOP RANK</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1d;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px 20px;border-bottom:1px solid #26334b;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900;color:#f6c85f}
+.menu{font-size:12px;color:#9eacc3}
+main{padding:20px;max-width:700px;margin:auto}
+.hero{text-align:center;padding:30px 10px}
+.trophy{font-size:55px}
+h1{font-size:34px;color:#f6c85f;margin:12px 0}
+.muted{color:#aab6cb;line-height:1.5}
+.price{font-size:28px;font-weight:bold;color:#f6c85f}
+button{border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:bold;cursor:pointer;margin:4px}
+.primary{background:linear-gradient(135deg,#f6c85f,#e99d39);color:#101827}
+.secondary{background:#202c43;color:white}
+.section{margin-top:28px}
+h2{font-size:21px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card,.panel{background:#121d32;border:1px solid #293750;border-radius:14px;padding:16px}
+.card{cursor:pointer}
+.card .emoji{font-size:28px}
+.card b{display:block;margin-top:10px}
+.card small{display:block;color:#9eacc3;margin-top:6px}
+input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #394965;background:#202c43;color:white;font-size:16px;margin:7px 0}
+.page{display:none}
+.page.active{display:block}
+.player{display:flex;justify-content:space-between;padding:13px;border-bottom:1px solid #293750}
+.answer{display:block;width:100%;text-align:left;background:#202c43;color:white;margin:8px 0}
+.answer.selected{border:2px solid #f6c85f}
+.notice{background:#292b31;padding:13px;border-radius:10px;color:#f6d88b;font-size:14px;line-height:1.5}
+footer{text-align:center;color:#71809a;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🏆 TOP RANK</div>
+ <div class="menu">THINK • PLAY • WIN</div>
+</header>
+
+<main>
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="trophy">🏆</div>
+  <h1>Проверь свой интеллект!</h1>
+  <p class="muted">Создавай викторины, отвечай на вопросы и поднимайся в мировом рейтинге.</p>
+  <div class="price">10 сом</div>
+  <p class="muted">Участие в игре</p>
+  <button class="primary" onclick="showPage('play')">Начать игру</button>
+  <button class="secondary" onclick="showPage('create')">Создать викторину</button>
+ </div>
+
+ <div class="section">
+  <h2>Категории вопросов</h2>
+  <div class="cards">
+   <div class="card" onclick="chooseCategory('Логика')"><span class="emoji">🧠</span><b>Логика</b><small>Задачи и загадки</small></div>
+   <div class="card" onclick="chooseCategory('География')"><span class="emoji">🌍</span><b>География</b><small>Страны и города</small></div>
+   <div class="card" onclick="chooseCategory('Спорт')"><span class="emoji">⚽</span><b>Спорт</b><small>Спорт и рекорды</small></div>
+   <div class="card" onclick="chooseCategory('История')"><span class="emoji">📚</span><b>История</b><small>События и даты</small></div>
+   <div class="card" onclick="chooseCategory('Наука')"><span class="emoji">🔬</span><b>Наука</b><small>Мир знаний</small></div>
+   <div class="card" onclick="chooseCategory('Общие знания')"><span class="emoji">💡</span><b>Общие знания</b><small>Разные темы</small></div>
+  </div>
+ </div>
+
+ <div class="section panel">
+  <h2>🏅 Таблица лидеров</h2>
+  <div id="leaders"><p class="muted">Пока нет результатов. Стань первым!</p></div>
+ </div>
+</section>
+
+<section id="play" class="page">
+ <h2>🎮 Играть</h2>
+ <p class="muted">Введи своё имя или никнейм. Регистрация не нужна.</p>
+ <input id="nickname" placeholder="Твой никнейм">
+ <h2>Выбери количество вопросов</h2>
+ <select id="amount">
+  <option value="20">20 вопросов</option>
+  <option value="30">30 вопросов</option>
+  <option value="40">40 вопросов</option>
+ </select>
+ <button class="primary" onclick="startQuiz()">Начать викторину</button>
+ <div class="notice">Участие стоит 10 сом. Настоящая онлайн-оплата пока не подключена. Сейчас доступен демонстрационный режим.</div>
+ <button class="secondary" onclick="showPage('home')">Назад</button>
+</section>
+
+<section id="game" class="page">
+ <div class="muted" id="progress"></div>
+ <h2 id="question"></h2>
+ <div id="answers"></div>
+ <button class="primary" id="next" onclick="nextQuestion()">Следующий вопрос</button>
+</section>
+
+<section id="result" class="page">
+ <div class="hero">
+  <div class="trophy">🏆</div>
+  <h1>Игра завершена!</h1>
+  <h2 id="score"></h2>
+  <p class="muted" id="resultText"></p>
+  <button class="primary" onclick="showPage('home')">На главную</button>
+ </div>
+</section>
+
+<section id="create" class="page">
+ <h2>✍️ Создать вопрос</h2>
+ <p class="muted">Предложи свой вопрос для общей базы TOP RANK.</p>
+ <input id="newQuestion" placeholder="Текст вопроса">
+ <input id="a1" placeholder="Вариант ответа 1">
+ <input id="a2" placeholder="Вариант ответа 2">
+ <input id="a3" placeholder="Вариант ответа 3">
+ <input id="a4" placeholder="Вариант ответа 4">
+ <select id="correct">
+  <option value="0">Правильный ответ: вариант 1</option>
+  <option value="1">Правильный ответ: вариант 2</option>
+  <option value="2">Правильный ответ: вариант 3</option>
+  <option value="3">Правильный ответ: вариант 4</option>
+ </select>
+ <button class="primary" onclick="addQuestion()">Отправить вопрос</button>
+ <p class="muted" id="added"></p>
+ <button class="secondary" onclick="showPage('home')">Назад</button>
+</section>
+</main>
+
+<footer>TOP RANK © 2026 • Честная игра знаний</footer>
+
+<script>
+const questions=[
+["Сколько будет 7 × 8?",["54","56","64","48"],1,"Логика"],
+["Что тяжелее: 1 кг железа или 1 кг ваты?",["Железо","Вата","Одинаково","Нельзя узнать"],2,"Логика"],
+["Сколько месяцев в году имеют 28 дней?",["1","2","6","12"],3,"Логика"],
+["Продолжи ряд: 2, 4, 8, 16...",["18","24","32","30"],2,"Логика"],
+["Сколько сторон у шестиугольника?",["5","6","7","8"],1,"Логика"],
+["Столица Кыргызстана?",["Ош","Бишкек","Нарын","Талас"],1,"География"],
+["Самая большая страна мира по площади?",["Канада","Китай","Россия","США"],2,"География"],
+["На каком материке находится Египет?",["Европа","Африка","Азия","Австралия"],1,"География"],
+["Какой океан самый большой?",["Атлантический","Индийский","Тихий","Северный Ледовитый"],2,"География"],
+["Столица Японии?",["Пекин","Сеул","Токио","Осака"],2,"География"],
+["Сколько игроков одной команды на поле в футболе?",["10","11","12","9"],1,"Спорт"],
+["В каком спорте используют ракетку?",["Бокс","Теннис","Футбол","Борьба"],1,"Спорт"],
+["Сколько колец на олимпийском флаге?",["4","5","6","7"],1,"Спорт"],
+["Как называется площадка для бокса?",["Корт","Ринг","Поле","Трек"],1,"Спорт"],
+["Сколько минут длится стандартный футбольный матч без добавленного времени?",["80","90","100","60"],1,"Спорт"],
+["Кто был первым человеком в космосе?",["Нил Армстронг","Юрий Гагарин","Алексей Леонов","Базз Олдрин"],1,"История"],
+["В каком году закончилась Вторая мировая война?",["1943","1944","1945","1946"],2,"История"],
+["Где появились древние Олимпийские игры?",["Рим","Греция","Египет","Китай"],1,"История"],
+["Кто написал роман «Война и мир»?",["Пушкин","Толстой","Достоевский","Чехов"],1,"История"],
+["Как назывался древний торговый путь между Востоком и Западом?",["Путь специй","Шёлковый путь","Путь золота","Морской путь"],1,"История"],
+["Какая планета ближе всего к Солнцу?",["Венера","Марс","Меркурий","Земля"],2,"Наука"],
+["Какой газ нужен человеку для дыхания?",["Азот","Кислород","Водород","Гелий"],1,"Наука"],
+["Сколько ног у паука?",["6","8","10","12"],1,"Наука"],
+["При какой температуре замерзает вода по Цельсию?",["0","10","-10","100"],0,"Наука"],
+["Какой орган перекачивает кровь?",["Лёгкие","Печень","Сердце","Почки"],2,"Наука"],
+["Сколько дней в високосном году?",["364","365","366","367"],2,"Общие знания"],
+["Как называется детёныш лошади?",["Телёнок","Жеребёнок","Ягнёнок","Козлёнок"],1,"Общие знания"],
+["Сколько цветов в радуге традиционно выделяют?",["5","6","7","8"],2,"Общие знания"],
+["Какой язык является государственным в Кыргызстане?",["Русский","Кыргызский","Английский","Казахский"],1,"Общие знания"],
+["Как называется столица Франции?",["Лондон","Рим","Париж","Берлин"],2,"Общие знания"],
+["Сколько будет 100 разделить на 4?",["20","25","30","40"],1,"Логика"],
+["Какое животное называют царём зверей?",["Тигр","Лев","Слон","Волк"],1,"Общие знания"],
+["Как называется самая высокая гора мира?",["Эльбрус","Эверест","Килиманджаро","Монблан"],1,"География"],
+["Какой вид спорта связан с шахматной доской?",["Шахматы","Регби","Гольф","Бейсбол"],0,"Спорт"],
+["Как называется наука о живых организмах?",["Физика","Химия","Биология","Геология"],2,"Наука"],
+["Кто написал «Манас»?",["Народный эпос","Чингиз Айтматов","Токтогул","Алыкул"],0,"История"],
+["Какой металл обозначается символом Fe?",["Золото","Железо","Серебро","Медь"],1,"Наука"],
+["Сколько часов в сутках?",["12","18","24","36"],2,"Общие знания"],
+["Как называется замёрзшая вода?",["Пар","Лёд","Туман","Снег"],1,"Наука"],
+["Какой континент самый маленький?",["Европа","Австралия","Африка","Антарктида"],1,"География"]
+];
+
+let quiz=[],position=0,points=0,selected=-1,player="";
+let category="Все";
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
 }
-function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-renderLeaderboard();
+function chooseCategory(c){
+ category=c;
+ showPage("play");
+}
+function startQuiz(){
+ player=document.getElementById("nickname").value.trim();
+ if(!player){alert("Введи свой никнейм!");return}
+ let amount=Number(document.getElementById("amount").value);
+ let pool=questions.filter(q=>category==="Все"||q[3]===category);
+ if(pool.length<amount){pool=questions}
+ quiz=[...pool].sort(()=>Math.random()-.5).slice(0,amount);
+ position=0;points=0;
+ showPage("game");renderQuestion();
+}
+function renderQuestion(){
+ selected=-1;
+ let q=quiz[position];
+ document.getElementById("progress").textContent="Вопрос "+(position+1)+" из "+quiz.length;
+ document.getElementById("question").textContent=q[0];
+ let area=document.getElementById("answers");
+ area.innerHTML="";
+ q[1].forEach((a,i)=>{
+  let b=document.createElement("button");
+  b.className="answer";b.textContent=a;
+  b.onclick=()=>{selected=i;document.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")};
+  area.appendChild(b);
+ });
+ document.getElementById("next").textContent=position===quiz.length-1?"Завершить":"Следующий вопрос";
+}
+function nextQuestion(){
+ if(selected===-1){alert("Выбери ответ!");return}
+ if(selected===quiz[position][2])points++;
+ position++;
+ if(position<quiz.length)renderQuestion();
+ else finishQuiz();
+}
+function finishQuiz(){
+ let old=JSON.parse(localStorage.getItem("toprank")||"[]");
+ old.push({name:player,score:points,total:quiz.length});
+ old.sort((a,b)=>b.score-a.score);
+ localStorage.setItem("toprank",JSON.stringify(old.slice(0,20)));
+ document.getElementById("score").textContent=points+" из "+quiz.length+" баллов";
+ document.getElementById("resultText").textContent=player+", твой результат сохранён на этом устройстве.";
+ renderLeaders();showPage("result");
+}
+function renderLeaders(){
+ let data=JSON.parse(localStorage.getItem("toprank")||"[]");
+ document.getElementById("leaders").innerHTML=data.length?data.map((x,i)=>`<div class="player"><span>${i+1}. ${escapeText(x.name)}</span><b>${x.score}/${x.total}</b></div>`).join(""):"<p class='muted'>Пока нет результатов.</p>";
+}
+function escapeText(s){
+ return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function addQuestion(){
+ let q=document.getElementById("newQuestion").value.trim();
+ let a=[1,2,3,4].map(i=>document.getElementById("a"+i).value.trim());
+ if(!q||a.some(x=>!x)){alert("Заполни вопрос и все четыре ответа.");return}
+ let custom=JSON.parse(localStorage.getItem("toprankQuestions")||"[]");
+ custom.push({question:q,answers:a,correct:Number(document.getElementById("correct").value)});
+ localStorage.setItem("toprankQuestions",JSON.stringify(custom));
+ document.getElementById("added").textContent="Вопрос сохранён на этом устройстве. Для публикации всем игрокам понадобится серверная база.";
+ document.getElementById("newQuestion").value="";
+}
+renderLeaders();
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOP RANK</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1d;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px 20px;border-bottom:1px solid #26334b;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900;color:#f6c85f}
+.menu{font-size:12px;color:#9eacc3}
+main{padding:20px;max-width:700px;margin:auto}
+.hero{text-align:center;padding:30px 10px}
+.trophy{font-size:55px}
+h1{font-size:34px;color:#f6c85f;margin:12px 0}
+.muted{color:#aab6cb;line-height:1.5}
+.price{font-size:28px;font-weight:bold;color:#f6c85f}
+button{border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:bold;cursor:pointer;margin:4px}
+.primary{background:linear-gradient(135deg,#f6c85f,#e99d39);color:#101827}
+.secondary{background:#202c43;color:white}
+.section{margin-top:28px}
+h2{font-size:21px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card,.panel{background:#121d32;border:1px solid #293750;border-radius:14px;padding:16px}
+.card{cursor:pointer}
+.card .emoji{font-size:28px}
+.card b{display:block;margin-top:10px}
+.card small{display:block;color:#9eacc3;margin-top:6px}
+input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #394965;background:#202c43;color:white;font-size:16px;margin:7px 0}
+.page{display:none}
+.page.active{display:block}
+.player{display:flex;justify-content:space-between;padding:13px;border-bottom:1px solid #293750}
+.answer{display:block;width:100%;text-align:left;background:#202c43;color:white;margin:8px 0}
+.answer.selected{border:2px solid #f6c85f}
+.notice{background:#292b31;padding:13px;border-radius:10px;color:#f6d88b;font-size:14px;line-height:1.5}
+footer{text-align:center;color:#71809a;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🏆 TOP RANK</div>
+ <div class="menu">THINK • PLAY • WIN</div>
+</header>
+
+<main>
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="trophy">🏆</div>
+  <h1>Проверь свой интеллект!</h1>
+  <p class="muted">Создавай викторины, отвечай на вопросы и поднимайся в мировом рейтинге.</p>
+  <div class="price">10 сом</div>
+  <p class="muted">Участие в игре</p>
+  <button class="primary" onclick="showPage('play')">Начать игру</button>
+  <button class="secondary" onclick="showPage('create')">Создать викторину</button>
+ </div>
+
+ <div class="section">
+  <h2>Категории вопросов</h2>
+  <div class="cards">
+   <div class="card" onclick="chooseCategory('Логика')"><span class="emoji">🧠</span><b>Логика</b><small>Задачи и загадки</small></div>
+   <div class="card" onclick="chooseCategory('География')"><span class="emoji">🌍</span><b>География</b><small>Страны и города</small></div>
+   <div class="card" onclick="chooseCategory('Спорт')"><span class="emoji">⚽</span><b>Спорт</b><small>Спорт и рекорды</small></div>
+   <div class="card" onclick="chooseCategory('История')"><span class="emoji">📚</span><b>История</b><small>События и даты</small></div>
+   <div class="card" onclick="chooseCategory('Наука')"><span class="emoji">🔬</span><b>Наука</b><small>Мир знаний</small></div>
+   <div class="card" onclick="chooseCategory('Общие знания')"><span class="emoji">💡</span><b>Общие знания</b><small>Разные темы</small></div>
+  </div>
+ </div>
+
+ <div class="section panel">
+  <h2>🏅 Таблица лидеров</h2>
+  <div id="leaders"><p class="muted">Пока нет результатов. Стань первым!</p></div>
+ </div>
+</section>
+
+<section id="play" class="page">
+ <h2>🎮 Играть</h2>
+ <p class="muted">Введи своё имя или никнейм. Регистрация не нужна.</p>
+ <input id="nickname" placeholder="Твой никнейм">
+ <h2>Выбери количество вопросов</h2>
+ <select id="amount">
+  <option value="20">20 вопросов</option>
+  <option value="30">30 вопросов</option>
+  <option value="40">40 вопросов</option>
+ </select>
+ <button class="primary" onclick="startQuiz()">Начать викторину</button>
+ <div class="notice">Участие стоит 10 сом. Настоящая онлайн-оплата пока не подключена. Сейчас доступен демонстрационный режим.</div>
+ <button class="secondary" onclick="showPage('home')">Назад</button>
+</section>
+
+<section id="game" class="page">
+ <div class="muted" id="progress"></div>
+ <h2 id="question"></h2>
+ <div id="answers"></div>
+ <button class="primary" id="next" onclick="nextQuestion()">Следующий вопрос</button>
+</section>
+
+<section id="result" class="page">
+ <div class="hero">
+  <div class="trophy">🏆</div>
+  <h1>Игра завершена!</h1>
+  <h2 id="score"></h2>
+  <p class="muted" id="resultText"></p>
+  <button class="primary" onclick="showPage('home')">На главную</button>
+ </div>
+</section>
+
+<section id="create" class="page">
+ <h2>✍️ Создать вопрос</h2>
+ <p class="muted">Предложи свой вопрос для общей базы TOP RANK.</p>
+ <input id="newQuestion" placeholder="Текст вопроса">
+ <input id="a1" placeholder="Вариант ответа 1">
+ <input id="a2" placeholder="Вариант ответа 2">
+ <input id="a3" placeholder="Вариант ответа 3">
+ <input id="a4" placeholder="Вариант ответа 4">
+ <select id="correct">
+  <option value="0">Правильный ответ: вариант 1</option>
+  <option value="1">Правильный ответ: вариант 2</option>
+  <option value="2">Правильный ответ: вариант 3</option>
+  <option value="3">Правильный ответ: вариант 4</option>
+ </select>
+ <button class="primary" onclick="addQuestion()">Отправить вопрос</button>
+ <p class="muted" id="added"></p>
+ <button class="secondary" onclick="showPage('home')">Назад</button>
+</section>
+</main>
+
+<footer>TOP RANK © 2026 • Честная игра знаний</footer>
+
+<script>
+const questions=[
+["Сколько будет 7 × 8?",["54","56","64","48"],1,"Логика"],
+["Что тяжелее: 1 кг железа или 1 кг ваты?",["Железо","Вата","Одинаково","Нельзя узнать"],2,"Логика"],
+["Сколько месяцев в году имеют 28 дней?",["1","2","6","12"],3,"Логика"],
+["Продолжи ряд: 2, 4, 8, 16...",["18","24","32","30"],2,"Логика"],
+["Сколько сторон у шестиугольника?",["5","6","7","8"],1,"Логика"],
+["Столица Кыргызстана?",["Ош","Бишкек","Нарын","Талас"],1,"География"],
+["Самая большая страна мира по площади?",["Канада","Китай","Россия","США"],2,"География"],
+["На каком материке находится Египет?",["Европа","Африка","Азия","Австралия"],1,"География"],
+["Какой океан самый большой?",["Атлантический","Индийский","Тихий","Северный Ледовитый"],2,"География"],
+["Столица Японии?",["Пекин","Сеул","Токио","Осака"],2,"География"],
+["Сколько игроков одной команды на поле в футболе?",["10","11","12","9"],1,"Спорт"],
+["В каком спорте используют ракетку?",["Бокс","Теннис","Футбол","Борьба"],1,"Спорт"],
+["Сколько колец на олимпийском флаге?",["4","5","6","7"],1,"Спорт"],
+["Как называется площадка для бокса?",["Корт","Ринг","Поле","Трек"],1,"Спорт"],
+["Сколько минут длится стандартный футбольный матч без добавленного времени?",["80","90","100","60"],1,"Спорт"],
+["Кто был первым человеком в космосе?",["Нил Армстронг","Юрий Гагарин","Алексей Леонов","Базз Олдрин"],1,"История"],
+["В каком году закончилась Вторая мировая война?",["1943","1944","1945","1946"],2,"История"],
+["Где появились древние Олимпийские игры?",["Рим","Греция","Египет","Китай"],1,"История"],
+["Кто написал роман «Война и мир»?",["Пушкин","Толстой","Достоевский","Чехов"],1,"История"],
+["Как назывался древний торговый путь между Востоком и Западом?",["Путь специй","Шёлковый путь","Путь золота","Морской путь"],1,"История"],
+["Какая планета ближе всего к Солнцу?",["Венера","Марс","Меркурий","Земля"],2,"Наука"],
+["Какой газ нужен человеку для дыхания?",["Азот","Кислород","Водород","Гелий"],1,"Наука"],
+["Сколько ног у паука?",["6","8","10","12"],1,"Наука"],
+["При какой температуре замерзает вода по Цельсию?",["0","10","-10","100"],0,"Наука"],
+["Какой орган перекачивает кровь?",["Лёгкие","Печень","Сердце","Почки"],2,"Наука"],
+["Сколько дней в високосном году?",["364","365","366","367"],2,"Общие знания"],
+["Как называется детёныш лошади?",["Телёнок","Жеребёнок","Ягнёнок","Козлёнок"],1,"Общие знания"],
+["Сколько цветов в радуге традиционно выделяют?",["5","6","7","8"],2,"Общие знания"],
+["Какой язык является государственным в Кыргызстане?",["Русский","Кыргызский","Английский","Казахский"],1,"Общие знания"],
+["Как называется столица Франции?",["Лондон","Рим","Париж","Берлин"],2,"Общие знания"],
+["Сколько будет 100 разделить на 4?",["20","25","30","40"],1,"Логика"],
+["Какое животное называют царём зверей?",["Тигр","Лев","Слон","Волк"],1,"Общие знания"],
+["Как называется самая высокая гора мира?",["Эльбрус","Эверест","Килиманджаро","Монблан"],1,"География"],
+["Какой вид спорта связан с шахматной доской?",["Шахматы","Регби","Гольф","Бейсбол"],0,"Спорт"],
+["Как называется наука о живых организмах?",["Физика","Химия","Биология","Геология"],2,"Наука"],
+["Кто написал «Манас»?",["Народный эпос","Чингиз Айтматов","Токтогул","Алыкул"],0,"История"],
+["Какой металл обозначается символом Fe?",["Золото","Железо","Серебро","Медь"],1,"Наука"],
+["Сколько часов в сутках?",["12","18","24","36"],2,"Общие знания"],
+["Как называется замёрзшая вода?",["Пар","Лёд","Туман","Снег"],1,"Наука"],
+["Какой континент самый маленький?",["Европа","Австралия","Африка","Антарктида"],1,"География"]
+];
+
+let quiz=[],position=0,points=0,selected=-1,player="";
+let category="Все";
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+function chooseCategory(c){
+ category=c;
+ showPage("play");
+}
+function startQuiz(){
+ player=document.getElementById("nickname").value.trim();
+ if(!player){alert("Введи свой никнейм!");return}
+ let amount=Number(document.getElementById("amount").value);
+ let pool=questions.filter(q=>category==="Все"||q[3]===category);
+ if(pool.length<amount){pool=questions}
+ quiz=[...pool].sort(()=>Math.random()-.5).slice(0,amount);
+ position=0;points=0;
+ showPage("game");renderQuestion();
+}
+function renderQuestion(){
+ selected=-1;
+ let q=quiz[position];
+ document.getElementById("progress").textContent="Вопрос "+(position+1)+" из "+quiz.length;
+ document.getElementById("question").textContent=q[0];
+ let area=document.getElementById("answers");
+ area.innerHTML="";
+ q[1].forEach((a,i)=>{
+  let b=document.createElement("button");
+  b.className="answer";b.textContent=a;
+  b.onclick=()=>{selected=i;document.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")};
+  area.appendChild(b);
+ });
+ document.getElementById("next").textContent=position===quiz.length-1?"Завершить":"Следующий вопрос";
+}
+function nextQuestion(){
+ if(selected===-1){alert("Выбери ответ!");return}
+ if(selected===quiz[position][2])points++;
+ position++;
+ if(position<quiz.length)renderQuestion();
+ else finishQuiz();
+}
+function finishQuiz(){
+ let old=JSON.parse(localStorage.getItem("toprank")||"[]");
+ old.push({name:player,score:points,total:quiz.length});
+ old.sort((a,b)=>b.score-a.score);
+ localStorage.setItem("toprank",JSON.stringify(old.slice(0,20)));
+ document.getElementById("score").textContent=points+" из "+quiz.length+" баллов";
+ document.getElementById("resultText").textContent=player+", твой результат сохранён на этом устройстве.";
+ renderLeaders();showPage("result");
+}
+function renderLeaders(){
+ let data=JSON.parse(localStorage.getItem("toprank")||"[]");
+ document.getElementById("leaders").innerHTML=data.length?data.map((x,i)=>`<div class="player"><span>${i+1}. ${escapeText(x.name)}</span><b>${x.score}/${x.total}</b></div>`).join(""):"<p class='muted'>Пока нет результатов.</p>";
+}
+function escapeText(s){
+ return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function addQuestion(){
+ let q=document.getElementById("newQuestion").value.trim();
+ let a=[1,2,3,4].map(i=>document.getElementById("a"+i).value.trim());
+ if(!q||a.some(x=>!x)){alert("Заполни вопрос и все четыре ответа.");return}
+ let custom=JSON.parse(localStorage.getItem("toprankQuestions")||"[]");
+ custom.push({question:q,answers:a,correct:Number(document.getElementById("correct").value)});
+ localStorage.setItem("toprankQuestions",JSON.stringify(custom));
+ document.getElementById("added").textContent="Вопрос сохранён на этом устройстве. Для публикации всем игрокам понадобится серверная база.";
+ document.getElementById("newQuestion").value="";
+}
+renderLeaders();
 </script>
 </body>
 </html>
